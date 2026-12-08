@@ -51,7 +51,7 @@ must fix 0 | should fix 3 | optional 1
 ### 安装
 
 ```bash
-git clone https://github.com/<your-name>/deck-lint.git
+git clone https://github.com/ccgagako/deck-lint.git
 cd deck-lint/deck-lint-zh
 python scripts/lint_deck.py 你的文件.pptx
 ```
@@ -108,7 +108,7 @@ A thirty-slide deck finishes in one or two seconds.
 ### Install
 
 ```bash
-git clone https://github.com/<your-name>/deck-lint.git
+git clone https://github.com/ccgagako/deck-lint.git
 cd deck-lint/deck-lint-en
 python scripts/lint_deck.py your_file.pptx
 ```

@@ -34,7 +34,7 @@ This tool pins those checks down. A thirty-slide deck finishes in one or two sec
 One script, standard library only (3.7+), no `pip install` needed.
 
 ```bash
-git clone https://github.com/<your-name>/deck-lint.git
+git clone https://github.com/ccgagako/deck-lint.git
 cd deck-lint/deck-lint-en
 python scripts/lint_deck.py your_file.pptx
 ```

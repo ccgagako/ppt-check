@@ -34,7 +34,7 @@ PPT 交付前自检工具。一条命令跑完一份 PPTX，输出按严重度�
 只有一个脚本，只依赖 Python 标准库（3.7+），不需要 `pip install`。
 
 ```bash
-git clone https://github.com/<your-name>/deck-lint.git
+git clone https://github.com/ccgagako/deck-lint.git
 cd deck-lint/deck-lint-zh
 python scripts/lint_deck.py 你的文件.pptx
 ```
