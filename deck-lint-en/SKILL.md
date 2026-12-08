@@ -8,6 +8,8 @@ AIGC:
     PropagateID: ff692e9a6734b0ecbba67930d7da21e9_35f844f6f34c11f1b78a525400de85a5
     ReservedCode2: 0O2lGAX380BBrsTglSd7D+BYQARJ4MseELx5G9UBalEr1CQmMDm8skibboJOw1nZzWp07sZsoGj5UqeonWVOXX7Kma3uxIsBBe87utoeOmQMPTwEJFMEZ5SZ7zQ7EribaT2C4N4FdSZm2gub1PUuW0rB3E1hE8MiXxmahGxJts/hwy5wVFxN9XOQ7DU=
 name: deck-lint-en
+description: >-
+  Pre-delivery self-check for PPT/PPTX decks: 16 rules covering unreplaced placeholders, blank slides, missing or overlong titles, overloaded body text, undersized fonts, inconsistent terminology, duplicate slides, too many font families and page-number mismatches, reported as ERROR/WARN/INFO. Use when the user asks to review a deck before delivery, find leftover placeholders or TODOs, unify fonts/page numbers/terminology, or wire deck checks into CI.
 ---
 
 

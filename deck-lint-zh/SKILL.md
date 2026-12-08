@@ -7,6 +7,9 @@ AIGC:
     ContentPropagator: 001191440300708461136T1XGW3
     PropagateID: ff692e9a6734b0ecbba67930d7da21e9_35f844f6f34c11f1b78a525400de85a5
     ReservedCode2: 0O2lGAX380BBrsTglSd7D+BYQARJ4MseELx5G9UBalEr1CQmMDm8skibboJOw1nZzWp07sZsoGj5UqeonWVOXX7Kma3uxIsBBe87utoeOmQMPTwEJFMEZ5SZ7zQ7EribaT2C4N4FdSZm2gub1PUuW0rB3E1hE8MiXxmahGxJts/hwy5wVFxN9XOQ7DU=
+name: deck-lint
+description: >-
+  PPT/PPTX 交付前自检：一次扫完整份稿子，检查模板占位符残留、空页、标题缺失或过长、正文过载、字号过小、术语不统一、重复页、字体种类过多、页码错乱等 16 类问题，输出按 ERROR/WARN/INFO 分级、可逐条勾掉的问题清单。当用户说「这份 PPT 要交付了，帮我看看有没有问题」「查一下还有没有占位符/TODO」「统一字号、页码、术语」，或要把 PPT 检查接进交付流程/CI 时使用。
 ---
 
 
