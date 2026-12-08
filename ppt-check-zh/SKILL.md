@@ -7,7 +7,7 @@ AIGC:
     ContentPropagator: 001191440300708461136T1XGW3
     PropagateID: ff692e9a6734b0ecbba67930d7da21e9_35f844f6f34c11f1b78a525400de85a5
     ReservedCode2: 0O2lGAX380BBrsTglSd7D+BYQARJ4MseELx5G9UBalEr1CQmMDm8skibboJOw1nZzWp07sZsoGj5UqeonWVOXX7Kma3uxIsBBe87utoeOmQMPTwEJFMEZ5SZ7zQ7EribaT2C4N4FdSZm2gub1PUuW0rB3E1hE8MiXxmahGxJts/hwy5wVFxN9XOQ7DU=
-name: deck-lint
+name: ppt-check
 description: >-
   PPT/PPTX 交付前自检：一次扫完整份稿子，检查模板占位符残留、空页、标题缺失或过长、正文过载、字号过小、术语不统一、重复页、字体种类过多、页码错乱等 16 类问题，输出按 ERROR/WARN/INFO 分级、可逐条勾掉的问题清单。当用户说「这份 PPT 要交付了，帮我看看有没有问题」「查一下还有没有占位符/TODO」「统一字号、页码、术语」，或要把 PPT 检查接进交付流程/CI 时使用。
 ---
@@ -16,7 +16,7 @@ description: >-
 
 
 
-# deck-lint：PPT 交付前自检
+# ppt-check：PPT 交付前自检
 
 ## 这个技能解决什么
 
@@ -41,23 +41,23 @@ PPT 在发出去之前，总有几类问题会反复出现，而且都是机器�
 
 ## 怎么执行
 
-脚本位于技能目录下 `scripts/lint_deck.py`，只用 Python 标准库，无需安装依赖。
+脚本位于技能目录下 `scripts/check_ppt.py`，只用 Python 标准库，无需安装依赖。
 
 ```bash
 # 最简：控制台输出分级清单
-python scripts/lint_deck.py 待检查.pptx
+python scripts/check_ppt.py 待检查.pptx
 
 # 需要留档：同时输出 JSON 与 Markdown 报告
-python scripts/lint_deck.py 待检查.pptx --json report.json --md report.md
+python scripts/check_ppt.py 待检查.pptx --json report.json --md report.md
 
 # 有自定义术语规范
-python scripts/lint_deck.py 待检查.pptx --config my_rules.json
+python scripts/check_ppt.py 待检查.pptx --config my_rules.json
 
 # 接 CI：有 ERROR 时退出码为 1
-python scripts/lint_deck.py 待检查.pptx --strict
+python scripts/check_ppt.py 待检查.pptx --strict
 
 # 查看全部规则
-python scripts/lint_deck.py --list-rules
+python scripts/check_ppt.py --list-rules
 ```
 
 执行时先跑一次默认配置，如果发现某类问题在该用户的文件里属于设计惯例（例如咨询风格 PPT 普遍用 8pt 正文），不要直接改脚本，而是通过 `--config` 传入调整后的阈值，并在回复中说明调整了什么、为什么。

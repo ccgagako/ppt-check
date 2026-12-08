@@ -9,16 +9,39 @@ AIGC:
     ReservedCode2: l2iziFJLg+mICwXPjz+SpEksOlNzOo23hqqFCHG/Je37OBfLTu/gm8jfzk0ipJJWO0ZJgHSnqr7Jw3aigLIUAg4nHQ+god3BbJExz6Cz9Hv2YRKqFzTvnd0DLkpWPayeZwYGehRYhngJSrStNxtpHaNLSiIzfG00GXPO9kzaVOWqpHA1ZZMnUo3q860=
 ---
 
-# deck-lint
+# ppt-check
 
 **中文** | [English](#english)
 
-PPT 交付前自检工具 / Pre-delivery self-check for PPT decks。一个仓库，两个语言版本，互不冲突。
+交付前那一遍人工翻稿，翻的总是同一批东西：模板占位符没删干净、标题只写了话题没给结论、正文字号投到大屏看不清、删页之后页码没跟着改、同一个概念前后两种叫法。这些不需要人眼抽查，需要人做的是内容判断。
 
-| 版本 | 目录 | 说明 |
+ppt-check 把 16 条交付检查压成一条命令。纯 Python 标准库，零依赖，不用 `pip install`；只读解析 PPTX，不修改、不另存、不动你的交付文件。
+
+[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.7%2B-blue.svg)](https://www.python.org/)
+![Dependencies](https://img.shields.io/badge/dependencies-none-brightgreen.svg)
+![Rules](https://img.shields.io/badge/rules-16-blueviolet.svg)
+
+**跑一次：**
+
+```bash
+git clone https://github.com/ccgagako/ppt-check.git
+cd ppt-check/ppt-check-zh
+python scripts/check_ppt.py 你的文件.pptx
+```
+
+英文版把 `ppt-check-zh` 换成 `ppt-check-en`，其余不变。规则集合、判定阈值、CLI 参数、JSON 结构、退出码两版一致，只有面向用户的文案语言不同。
+
+**真实效果**：20 份实际 PPT 各跑一遍，按报告逐条修完再复检。
+
+| 指标 | 修复前 | 修复后 |
 | --- | --- | --- |
-| 中文版 | [deck-lint-zh](deck-lint-zh/README.md) | 控制台输出、问题描述、文档均为中文 |
-| English | [deck-lint-en](deck-lint-en/README.md) | Console output, issue messages and docs in English |
+| 问题总数 | 182 | 93 |
+| ERROR（必须改） | 37 | 13 |
+| WARN（建议改） | 131 | 36 |
+| INFO（可选） | 14 | 44 |
+
+16 条规则编号 L001–L016。交付前要清零的是 ERROR；`--strict` 打开后 WARN 一并阻断，INFO 是可选的优化提示。MIT License · Yuan Kangqi。
 
 ---
 
@@ -51,31 +74,31 @@ must fix 0 | should fix 3 | optional 1
 ### 安装
 
 ```bash
-git clone https://github.com/ccgagako/deck-lint.git
-cd deck-lint/deck-lint-zh
-python scripts/lint_deck.py 你的文件.pptx
+git clone https://github.com/ccgagako/ppt-check.git
+cd ppt-check/ppt-check-zh
+python scripts/check_ppt.py 你的文件.pptx
 ```
 
 ### 用法
 
 ```bash
 # 控制台输出
-python scripts/lint_deck.py 你的文件.pptx
+python scripts/check_ppt.py 你的文件.pptx
 
 # JSON 报告（便于流水线消费）
-python scripts/lint_deck.py 你的文件.pptx --json report.json
+python scripts/check_ppt.py 你的文件.pptx --json report.json
 
 # Markdown 报告（便于贴进评审文档）
-python scripts/lint_deck.py 你的文件.pptx --md report.md
+python scripts/check_ppt.py 你的文件.pptx --md report.md
 
 # 严格模式：WARN 也视为不通过
-python scripts/lint_deck.py 你的文件.pptx --strict
+python scripts/check_ppt.py 你的文件.pptx --strict
 
 # 查看全部规则
-python scripts/lint_deck.py --list-rules
+python scripts/check_ppt.py --list-rules
 ```
 
-规则明细与判定阈值见 [deck-lint-zh/references/rules.md](deck-lint-zh/references/rules.md)。
+规则明细与判定阈值见 [ppt-check-zh/references/rules.md](ppt-check-zh/references/rules.md)。
 
 ---
 
@@ -108,31 +131,31 @@ A thirty-slide deck finishes in one or two seconds.
 ### Install
 
 ```bash
-git clone https://github.com/ccgagako/deck-lint.git
-cd deck-lint/deck-lint-en
-python scripts/lint_deck.py your_file.pptx
+git clone https://github.com/ccgagako/ppt-check.git
+cd ppt-check/ppt-check-en
+python scripts/check_ppt.py your_file.pptx
 ```
 
 ### Usage
 
 ```bash
 # Console output
-python scripts/lint_deck.py your_file.pptx
+python scripts/check_ppt.py your_file.pptx
 
 # JSON report
-python scripts/lint_deck.py your_file.pptx --json report.json
+python scripts/check_ppt.py your_file.pptx --json report.json
 
 # Markdown report
-python scripts/lint_deck.py your_file.pptx --md report.md
+python scripts/check_ppt.py your_file.pptx --md report.md
 
 # Strict mode: WARN is also a failure
-python scripts/lint_deck.py your_file.pptx --strict
+python scripts/check_ppt.py your_file.pptx --strict
 
 # Print all rules
-python scripts/lint_deck.py --list-rules
+python scripts/check_ppt.py --list-rules
 ```
 
-Rule definitions and thresholds: [deck-lint-en/references/rules.md](deck-lint-en/references/rules.md).
+Rule definitions and thresholds: [ppt-check-en/references/rules.md](ppt-check-en/references/rules.md).
 
 ---
 
@@ -146,26 +169,26 @@ Rule definitions and thresholds: [deck-lint-en/references/rules.md](deck-lint-en
 | JSON 报告结构 | 一致 | 字段名、规则 ID、严重级别标识不翻译，便于两版结果直接对比 |
 | 退出码 | 一致 | 通过 / 不通过判定逻辑相同 |
 | 面向用户的文案 | 不同 | 控制台输出、问题描述与证据、`--list-rules` 文案、文档语言 |
-| Skill 名称 | 不同 | frontmatter `name` 分别为 `deck-lint` 与 `deck-lint-en`，可同时安装、互不覆盖 |
+| Skill 名称 | 不同 | frontmatter `name` 分别为 `ppt-check` 与 `ppt-check-en`，可同时安装、互不覆盖 |
 
 ## 目录结构 / Layout
 
 ```
-deck-lint-repo/
-├── deck-lint-zh/          # 中文版 skill
+ppt-check/
+├── ppt-check-zh/          # 中文版 skill
 │   ├── SKILL.md
 │   ├── README.md
 │   ├── TESTING.md
 │   ├── references/rules.md
 │   ├── examples/
-│   └── scripts/lint_deck.py
-├── deck-lint-en/          # English skill
+│   └── scripts/check_ppt.py
+├── ppt-check-en/          # English skill
 │   ├── SKILL.md
 │   ├── README.md
 │   ├── TESTING.md
 │   ├── references/rules.md
 │   ├── examples/
-│   └── scripts/lint_deck.py
+│   └── scripts/check_ppt.py
 ├── LICENSE
 ├── .gitignore
 └── README.md
@@ -173,7 +196,7 @@ deck-lint-repo/
 
 ## 作为 Skill 使用 / Using as a skill
 
-把需要的那个目录整体放入你的 skills 目录即可（目录名可保持 `deck-lint-zh` / `deck-lint-en`，识别依据是 `SKILL.md` 的 frontmatter `name`）。两个目录可以并存，互不覆盖。
+把需要的那个目录整体放入你的 skills 目录即可（目录名可保持 `ppt-check-zh` / `ppt-check-en`，识别依据是 `SKILL.md` 的 frontmatter `name`）。两个目录可以并存，互不覆盖。
 
 Copy the directory you need into your skills folder. Both can coexist; the skill identity comes from `name` in `SKILL.md`'s frontmatter, not from the folder name.
 

@@ -85,13 +85,13 @@ The exclusions and downgrades above all trade precision for recall, so each one 
 
 ```bash
 # Baseline
-python scripts/lint_deck.py fixture_bad.pptx
+python scripts/check_ppt.py fixture_bad.pptx
 
 # Strict mode: exit code 1 when any ERROR is found
-python scripts/lint_deck.py fixture_bad.pptx --strict
+python scripts/check_ppt.py fixture_bad.pptx --strict
 echo $?
 
 # Custom thresholds
-python scripts/lint_deck.py deck.pptx --config examples/config_example.json --json report.json --md report.md
+python scripts/check_ppt.py deck.pptx --config examples/config_example.json --json report.json --md report.md
 ```
 *This content is AI-generated and for reference only.*

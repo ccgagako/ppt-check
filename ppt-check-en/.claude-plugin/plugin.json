@@ -1,0 +1,19 @@
+{
+  "name": "ppt-check-en",
+  "description": "English build: pre-delivery self-check for PowerPoint decks. 16 read-only rules (L001-L016) over a PPTX, severity-grouped issue list, standard-library Python only, never modifies the file.",
+  "version": "1.1.0",
+  "author": {
+    "name": "Yuan Kangqi",
+    "url": "https://github.com/ccgagako"
+  },
+  "homepage": "https://github.com/ccgagako/ppt-check",
+  "repository": "https://github.com/ccgagako/ppt-check",
+  "license": "MIT",
+  "keywords": [
+    "pptx",
+    "powerpoint",
+    "slides",
+    "qa",
+    "english"
+  ]
+}

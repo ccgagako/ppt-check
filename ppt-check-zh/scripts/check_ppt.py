@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""deck-lint: PPTX 交付前机械自检。
+"""ppt-check: PPTX 交付前机械自检。
 
 只读取、不修改任何文件。检出结果按 ERROR / WARN / INFO 三级输出。
 
 用法:
-    python lint_deck.py 你的文件.pptx
-    python lint_deck.py 你的文件.pptx --json report.json --md report.md
-    python lint_deck.py 你的文件.pptx --config my_rules.json --strict
+    python check_ppt.py 你的文件.pptx
+    python check_ppt.py 你的文件.pptx --json report.json --md report.md
+    python check_ppt.py 你的文件.pptx --config my_rules.json --strict
 
 仅依赖 Python 标准库（直接解析 OOXML），无需 pip install。
 """
@@ -704,7 +704,7 @@ def write_md(rep, out_path, deck_name, total):
             ev = (i["evidence"] or "").replace("|", "\\|")
             lines.append(f"| {where} | {i['rule']} | {i['message']} | {ev} |")
         lines.append("")
-    lines.append("> 本报告由 deck-lint 生成，工具只做检测，不修改原文件。")
+    lines.append("> 本报告由 ppt-check 生成，工具只做检测，不修改原文件。")
     with open(out_path, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
 

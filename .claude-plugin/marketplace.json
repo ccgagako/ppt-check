@@ -1,0 +1,57 @@
+{
+  "name": "ppt-check",
+  "owner": {
+    "name": "Yuan Kangqi",
+    "url": "https://github.com/ccgagako"
+  },
+  "metadata": {
+    "description": "Pre-delivery self-check for PowerPoint decks. 16 read-only rules for PPTX, packaged as a Claude Skill in Chinese and English.",
+    "version": "1.1.0"
+  },
+  "plugins": [
+    {
+      "name": "ppt-check-zh",
+      "source": "./ppt-check-zh",
+      "description": "中文版：PPT 交付前自检。16 条只读规则（L001–L016）检查 PPTX，输出按 ERROR / WARN / INFO 分级的问题清单，纯 Python 标准库、零依赖，不修改原文件。",
+      "version": "1.1.0",
+      "author": {
+        "name": "Yuan Kangqi",
+        "url": "https://github.com/ccgagako"
+      },
+      "homepage": "https://github.com/ccgagako/ppt-check",
+      "repository": "https://github.com/ccgagako/ppt-check",
+      "license": "MIT",
+      "category": "quality",
+      "keywords": [
+        "pptx",
+        "powerpoint",
+        "slides",
+        "lint",
+        "qa",
+        "chinese"
+      ]
+    },
+    {
+      "name": "ppt-check-en",
+      "source": "./ppt-check-en",
+      "description": "English build: pre-delivery self-check for PowerPoint decks. 16 read-only rules (L001-L016) over a PPTX, severity-grouped issue list (ERROR / WARN / INFO), standard-library Python only, never modifies the file.",
+      "version": "1.1.0",
+      "author": {
+        "name": "Yuan Kangqi",
+        "url": "https://github.com/ccgagako"
+      },
+      "homepage": "https://github.com/ccgagako/ppt-check",
+      "repository": "https://github.com/ccgagako/ppt-check",
+      "license": "MIT",
+      "category": "quality",
+      "keywords": [
+        "pptx",
+        "powerpoint",
+        "slides",
+        "lint",
+        "qa",
+        "english"
+      ]
+    }
+  ]
+}

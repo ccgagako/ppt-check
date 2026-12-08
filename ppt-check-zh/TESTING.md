@@ -100,9 +100,9 @@ AIGC:
 ## 复现
 
 ```bash
-python scripts/lint_deck.py 你的文件.pptx
-python scripts/lint_deck.py 你的文件.pptx --config examples/config_example.json --strict --json r.json --md r.md
-python scripts/lint_deck.py --list-rules
+python scripts/check_ppt.py 你的文件.pptx
+python scripts/check_ppt.py 你的文件.pptx --config examples/config_example.json --strict --json r.json --md r.md
+python scripts/check_ppt.py --list-rules
 ```
 
 基准脚本不在仓库内（涉及客户材料路径），如需批量回归，可按「多文件循环调用 CLI + 汇总 JSON」自行拼装，二十份文件合计不到 5 秒。

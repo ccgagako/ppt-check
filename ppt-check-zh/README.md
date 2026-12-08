@@ -11,17 +11,37 @@ AIGC:
 
 
 
-# deck-lint
+# ppt-check
 
-> **中文版** · [English version](../deck-lint-en/README.md) · [仓库首页](../README.md)
+> **中文版** · [English version](../ppt-check-en/README.md) · [仓库首页](../README.md)
 
-PPT 交付前自检工具。一条命令跑完一份 PPTX，输出按严重度分级的问题清单。
+交付前那一遍人工翻稿，翻的总是同一批东西：模板占位符没删干净、标题只写了话题没给结论、正文字号投到大屏看不清、删页之后页码没跟着改、同一个概念前后两种叫法。这些不需要人眼抽查。
 
-只读。不修改、不另存、不动你的文件。
+ppt-check 把 16 条交付检查压成一条命令：Python 标准库，零依赖，不用 `pip install`；只读解析 PPTX，不修改原文件。
 
+[![License](https://img.shields.io/badge/license-MIT-green.svg)](../LICENSE)
+[![Python](https://img.shields.io/badge/python-3.7%2B-blue.svg)](https://www.python.org/)
+![Dependencies](https://img.shields.io/badge/dependencies-none-brightgreen.svg)
+![Rules](https://img.shields.io/badge/rules-16-blueviolet.svg)
+
+**跑一次：**
+
+```bash
+git clone https://github.com/ccgagako/ppt-check.git
+cd ppt-check/ppt-check-zh
+python scripts/check_ppt.py 你的文件.pptx
 ```
-必须修复 0 | 建议修复 3 | 可选优化 1
-```
+
+**真实效果**：20 份实际 PPT 各跑一遍，按报告逐条修完再复检。
+
+| 指标 | 修复前 | 修复后 |
+| --- | --- | --- |
+| 问题总数 | 182 | 93 |
+| ERROR（必须改） | 37 | 13 |
+| WARN（建议改） | 131 | 36 |
+| INFO（可选） | 14 | 44 |
+
+规则编号 L001–L016，分 ERROR / WARN / INFO 三档；`--json`、`--md`、`--config`、`--strict`、`--list-rules` 见下方用法。
 
 ## 为什么做这个
 
@@ -34,28 +54,28 @@ PPT 交付前自检工具。一条命令跑完一份 PPTX，输出按严重度�
 只有一个脚本，只依赖 Python 标准库（3.7+），不需要 `pip install`。
 
 ```bash
-git clone https://github.com/ccgagako/deck-lint.git
-cd deck-lint/deck-lint-zh
-python scripts/lint_deck.py 你的文件.pptx
+git clone https://github.com/ccgagako/ppt-check.git
+cd ppt-check/ppt-check-zh
+python scripts/check_ppt.py 你的文件.pptx
 ```
 
 ## 用法
 
 ```bash
 # 控制台输出
-python scripts/lint_deck.py 你的文件.pptx
+python scripts/check_ppt.py 你的文件.pptx
 
 # 同时导出报告
-python scripts/lint_deck.py 你的文件.pptx --json report.json --md report.md
+python scripts/check_ppt.py 你的文件.pptx --json report.json --md report.md
 
 # 自定义规则
-python scripts/lint_deck.py 你的文件.pptx --config my_rules.json
+python scripts/check_ppt.py 你的文件.pptx --config my_rules.json
 
 # CI：有 ERROR 时退出码 1
-python scripts/lint_deck.py 你的文件.pptx --strict
+python scripts/check_ppt.py 你的文件.pptx --strict
 
 # 看规则清单
-python scripts/lint_deck.py --list-rules
+python scripts/check_ppt.py --list-rules
 ```
 
 输出示例：

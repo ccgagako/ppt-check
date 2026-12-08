@@ -7,7 +7,7 @@ AIGC:
     ContentPropagator: 001191440300708461136T1XGW3
     PropagateID: ff692e9a6734b0ecbba67930d7da21e9_35f844f6f34c11f1b78a525400de85a5
     ReservedCode2: 0O2lGAX380BBrsTglSd7D+BYQARJ4MseELx5G9UBalEr1CQmMDm8skibboJOw1nZzWp07sZsoGj5UqeonWVOXX7Kma3uxIsBBe87utoeOmQMPTwEJFMEZ5SZ7zQ7EribaT2C4N4FdSZm2gub1PUuW0rB3E1hE8MiXxmahGxJts/hwy5wVFxN9XOQ7DU=
-name: deck-lint-en
+name: ppt-check-en
 description: >-
   Pre-delivery self-check for PPT/PPTX decks: 16 rules covering unreplaced placeholders, blank slides, missing or overlong titles, overloaded body text, undersized fonts, inconsistent terminology, duplicate slides, too many font families and page-number mismatches, reported as ERROR/WARN/INFO. Use when the user asks to review a deck before delivery, find leftover placeholders or TODOs, unify fonts/page numbers/terminology, or wire deck checks into CI.
 ---
@@ -16,7 +16,7 @@ description: >-
 
 
 
-# deck-lint: pre-delivery self-check for PPT decks
+# ppt-check: pre-delivery self-check for PPT decks
 
 ## What this skill solves
 
@@ -41,23 +41,23 @@ This skill hands those checks to a script. One run, one list of issues you can t
 
 ## How to run it
 
-The script lives at `scripts/lint_deck.py` inside the skill directory. It uses the Python standard library only, so there is nothing to install.
+The script lives at `scripts/check_ppt.py` inside the skill directory. It uses the Python standard library only, so there is nothing to install.
 
 ```bash
 # Simplest: a severity-grouped list in the console
-python scripts/lint_deck.py deck_to_check.pptx
+python scripts/check_ppt.py deck_to_check.pptx
 
 # Keep a record: write JSON and Markdown reports as well
-python scripts/lint_deck.py deck_to_check.pptx --json report.json --md report.md
+python scripts/check_ppt.py deck_to_check.pptx --json report.json --md report.md
 
 # With a house terminology standard
-python scripts/lint_deck.py deck_to_check.pptx --config my_rules.json
+python scripts/check_ppt.py deck_to_check.pptx --config my_rules.json
 
 # For CI: exit code 1 when any ERROR is found
-python scripts/lint_deck.py deck_to_check.pptx --strict
+python scripts/check_ppt.py deck_to_check.pptx --strict
 
 # List every rule
-python scripts/lint_deck.py --list-rules
+python scripts/check_ppt.py --list-rules
 ```
 
 Run once with the default configuration first. If some class of issue turns out to be a house convention for this user (consulting decks routinely set body text at 8pt, for example), do not edit the script: pass the adjusted thresholds through `--config` and explain in your reply what you changed and why.
