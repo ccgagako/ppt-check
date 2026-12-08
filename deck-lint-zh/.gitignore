@@ -1,0 +1,21 @@
+# 忽略 Python 缓存
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 忽略生成的报告
+report*.json
+report*.md
+lint*.json
+lint*.md
+
+# 忽略测试用的 PPT 文件，避免把客户材料提交上来
+*.pptx
+*.ppt
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

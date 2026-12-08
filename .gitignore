@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 生成的报告输出 / generated reports
+report*.json
+report*.md
+lint*.json
+lint*.md
+
+# 待检查的 PPT 样本，避免把客户材料提交上去
+# sample decks, keep client material out of the repo
+*.pptx
+*.ppt
+
+# 系统与编辑器 / OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

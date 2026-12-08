@@ -1,0 +1,21 @@
+# Python cache
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Generated reports
+report*.json
+report*.md
+lint*.json
+lint*.md
+
+# Test PPT files, so client material is never committed
+*.pptx
+*.ppt
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

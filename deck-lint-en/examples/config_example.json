@@ -1,0 +1,22 @@
+{
+  "term_pairs": [
+    ["carbon emissions", "CO2 emissions", "carbon emission"],
+    ["year on year", "YoY", "year-over-year"],
+    ["return on equity", "ROE", "return on net assets"]
+  ],
+  "placeholder_words": [
+    "insert here", "data to be verified", "(to be filled)"
+  ],
+  "max_fonts": 3,
+  "min_font_size": 8,
+  "max_chars_per_slide": 700,
+  "max_words_per_slide": 150,
+  "min_title_len": 6,
+  "max_title_len": 40,
+  "min_title_words": 2,
+  "max_title_words": 18,
+  "check_ascii_paren": true,
+  "check_continuous_space": false,
+  "footer_ratio": 0.92,
+  "header_ratio": 0.06
+}
